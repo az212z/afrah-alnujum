@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أفراح النجوم | تنسيق حفلات وكوش وأعراس</title>
+<meta name="description" content="أفراح النجوم — تنسيق حفلات وأعراس فاخر: كوش ومنصات، تنسيق قاعات، إضاءة، ورد وضيافة. أكثر من ٨٠ ألف متابع على إنستقرام. احجزي مناسبتك عبر واتساب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#faf6f0;
+  --champagne:#e9dccb;
+  --champagne-2:#d8c6ac;
+  --gold:#b8925a;
+  --gold-deep:#9a7642;
+  --ink:#2b2622;
+  --ink-soft:#5c534b;
+  --line:rgba(43,38,34,.12);
+  --blush:#e8d3d0;
+  --wa:#25d366;
+  --shadow:0 24px 60px -28px rgba(43,38,34,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Tajawal',sans-serif;
+  background:var(--ivory);
+  color:var(--ink);
+  line-height:1.75;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3{line-height:1.35;font-weight:800;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+.latin{font-family:'Cormorant Garamond',serif;font-style:italic;letter-spacing:.02em}
+
+/* ===== Preloader ===== */
+#preloader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--ivory);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+  transition:opacity .6s ease;
+}
+#preloader .pl-mark{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(26px,7vw,40px);color:var(--gold);letter-spacing:.05em;
+}
+.pl-ring{width:44px;height:44px;border:2px solid var(--champagne);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== Nav ===== */
+header.nav{
+  position:fixed;top:0;inset-inline:0;z-index:900;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(18px,5vw,64px);
+  transition:background .4s ease,box-shadow .4s ease,padding .4s ease;
+}
+header.nav.scrolled{
+  background:rgba(250,246,240,.86);
+  backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 var(--line);
+  padding-block:12px;
+}
+.brand{display:flex;flex-direction:column;line-height:1.1}
+.brand .ar{font-size:clamp(19px,4.6vw,25px);font-weight:800;color:var(--ink)}
+.brand .lt{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:12px;letter-spacing:.32em;color:var(--gold);margin-top:3px}
+.nav-links{display:flex;gap:34px;align-items:center}
+.nav-links a{font-size:15px;font-weight:500;color:var(--ink-soft);position:relative;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;bottom:-6px;inset-inline-end:0;width:0;height:1.5px;background:var(--gold);transition:width .3s}
+.nav-links a:hover{color:var(--ink)}
+.nav-links a:hover::after{width:100%}
+.nav-cta{background:var(--ink);color:var(--ivory);padding:10px 22px;border-radius:100px;font-size:14px;font-weight:700;transition:transform .25s,background .25s}
+.nav-cta:hover{background:var(--gold-deep);transform:translateY(-2px)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:8px;z-index:960}
+.burger span{width:26px;height:2px;background:var(--ink);border-radius:2px;transition:.3s}
+.burger.on span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.on span:nth-child(2){opacity:0}
+.burger.on span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* ===== Mobile Menu ===== */
+.menu{
+  position:fixed;top:0;bottom:0;right:0;left:auto;
+  width:74%;max-width:320px;z-index:950;
+  background:var(--ivory);
+  transform:translateX(106%);transition:.35s cubic-bezier(.4,0,.2,1);
+  display:flex;flex-direction:column;padding:96px 32px 32px;gap:6px;
+  box-shadow:-30px 0 60px -30px rgba(0,0,0,.35);
+}
+.menu.open{transform:translateX(0)}
+.menu a{font-size:20px;font-weight:700;color:var(--ink);padding:14px 0;border-bottom:1px solid var(--line)}
+.menu a:last-child{border:0}
+.menu .m-lt{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold);font-size:15px;margin-top:auto;letter-spacing:.2em}
+.scrim{position:fixed;inset:0;background:rgba(43,38,34,.45);opacity:0;visibility:hidden;transition:.35s;z-index:940}
+.scrim.show{opacity:1;visibility:visible}
+
+/* ===== Hero ===== */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;animation:kenburns 22s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1.05) translate(0,0)}to{transform:scale(1.18) translate(1.5%,-2%)}}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(20,16,12,.7) 8%,rgba(30,24,18,.34) 46%,rgba(30,24,18,.12) 100%)}
+.hero-inner{position:relative;z-index:2;padding:0 clamp(22px,6vw,80px);max-width:820px;color:var(--ivory)}
+.hero .eyebrow{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:clamp(15px,3.6vw,20px);letter-spacing:.24em;color:#e6d3ad;
+  margin-bottom:18px;display:inline-flex;align-items:center;gap:14px;
+}
+.hero .eyebrow::before{content:"";width:42px;height:1px;background:#e6d3ad;display:inline-block}
+.hero h1{font-size:clamp(38px,9vw,82px);line-height:1.08;text-shadow:0 4px 40px rgba(0,0,0,.4)}
+.hero h1 .accent{color:#ecd6ac}
+.hero p{font-size:clamp(16px,4vw,21px);font-weight:400;margin-top:22px;max-width:560px;color:rgba(255,255,255,.9)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 32px;border-radius:100px;font-weight:700;font-size:16px;transition:transform .25s,box-shadow .25s,background .25s;cursor:pointer;border:0}
+.btn-gold{background:var(--gold);color:#fff;box-shadow:0 14px 34px -14px var(--gold-deep)}
+.btn-gold:hover{transform:translateY(-3px);background:var(--gold-deep)}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border:1.5px solid rgba(255,255,255,.5);backdrop-filter:blur(4px)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);transform:translateY(-3px)}
+.hero-stat{position:absolute;bottom:34px;inset-inline-end:clamp(22px,6vw,80px);z-index:2;color:var(--ivory);text-align:center;display:none}
+.hero-stat b{font-size:30px;font-weight:800;display:block;color:#ecd6ac}
+.hero-stat span{font-size:13px;letter-spacing:.05em;opacity:.85}
+
+/* ===== Section base ===== */
+section{position:relative}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 54px}
+.sec-tag{font-family:'Cormorant Garamond',serif;font-style:italic;color:var(--gold);letter-spacing:.22em;font-size:16px;display:block;margin-bottom:10px}
+.sec-head h2{font-size:clamp(28px,6vw,46px);color:var(--ink)}
+.sec-head p{color:var(--ink-soft);font-size:17px;margin-top:14px}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ===== Services ===== */
+.services{padding:clamp(76px,11vw,130px) 0;background:linear-gradient(180deg,var(--ivory),#fff)}
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.svc{position:relative;border-radius:20px;overflow:hidden;min-height:400px;display:flex;align-items:flex-end;box-shadow:var(--shadow)}
+.svc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.svc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(24,18,12,.86) 0%,rgba(24,18,12,.34) 46%,rgba(24,18,12,.05) 100%)}
+.svc:hover img{transform:scale(1.09)}
+.svc-body{position:relative;z-index:2;padding:26px 24px;color:#fff}
+.svc-num{font-family:'Cormorant Garamond',serif;font-style:italic;color:#ecd6ac;font-size:15px;letter-spacing:.1em;opacity:.9}
+.svc-body h3{font-size:22px;margin:6px 0 8px}
+.svc-body p{font-size:14.5px;color:rgba(255,255,255,.85);font-weight:400;line-height:1.65}
+
+/* ===== Gallery ===== */
+.gallery{padding:clamp(76px,11vw,130px) 0;background:#fff}
+.masonry{columns:3;column-gap:16px}
+.masonry .g-item{break-inside:avoid;margin-bottom:16px;border-radius:16px;overflow:hidden;position:relative;box-shadow:0 16px 40px -26px rgba(43,38,34,.5);cursor:pointer}
+.masonry .g-item img{width:100%;transition:transform .9s cubic-bezier(.2,.7,.2,1);display:block}
+.masonry .g-item::after{content:"";position:absolute;inset:0;background:rgba(43,38,34,0);transition:background .4s}
+.masonry .g-item:hover img{transform:scale(1.08)}
+.masonry .g-item:hover::after{background:rgba(43,38,34,.12)}
+
+/* ===== Why us ===== */
+.why{padding:clamp(80px,12vw,140px) 0;background:linear-gradient(150deg,#241d16,#3a2e22);color:var(--ivory);position:relative;overflow:hidden}
+.why::before{content:"";position:absolute;top:-30%;inset-inline-start:-10%;width:60%;height:120%;background:radial-gradient(circle,rgba(184,146,90,.22),transparent 62%);pointer-events:none}
+.why .sec-tag{color:#ecd6ac}
+.why .sec-head h2{color:var(--ivory)}
+.why-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 26px;margin-top:20px}
+.why-item{text-align:center}
+.why-ico{width:62px;height:62px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(236,214,172,.12);border:1px solid rgba(236,214,172,.35)}
+.why-ico svg{width:28px;height:28px;stroke:#ecd6ac;fill:none;stroke-width:1.6}
+.why-item h3{font-size:19px;margin-bottom:8px;color:#fff}
+.why-item p{font-size:14.5px;color:rgba(255,255,255,.72);font-weight:400}
+.why-follow{text-align:center;margin-top:60px;font-family:'Cormorant Garamond',serif;font-style:italic}
+.why-follow b{display:block;font-family:'Tajawal';font-style:normal;font-size:clamp(30px,7vw,52px);font-weight:800;color:#ecd6ac;letter-spacing:.02em}
+.why-follow span{font-size:17px;color:rgba(255,255,255,.75);letter-spacing:.15em}
+
+/* ===== Booking ===== */
+.booking{padding:clamp(76px,11vw,130px) 0;background:var(--ivory)}
+.book-card{
+  max-width:920px;margin:0 auto;background:#fff;border-radius:26px;overflow:hidden;
+  box-shadow:var(--shadow);display:grid;grid-template-columns:.85fr 1.15fr;
+}
+.book-visual{position:relative;min-height:100%}
+.book-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.book-visual::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(24,18,12,.15),rgba(24,18,12,.62))}
+.book-visual .bv-text{position:absolute;bottom:0;padding:30px;color:#fff;z-index:2}
+.book-visual .bv-text .latin{color:#ecd6ac;font-size:16px;letter-spacing:.2em}
+.book-visual .bv-text h3{font-size:26px;margin-top:6px}
+.book-form{padding:clamp(28px,4vw,44px)}
+.book-form h3{font-size:clamp(24px,5vw,32px);margin-bottom:6px}
+.book-form>p{color:var(--ink-soft);margin-bottom:24px;font-size:15px}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:14px;font-weight:700;margin-bottom:7px;color:var(--ink)}
+.field input,.field select,.field textarea{
+  width:100%;padding:13px 15px;border:1.5px solid var(--line);border-radius:12px;
+  font-family:'Tajawal';font-size:15px;color:var(--ink);background:var(--ivory);transition:border-color .25s,box-shadow .25s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,146,90,.14)}
+.field textarea{resize:vertical;min-height:78px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.book-submit{width:100%;margin-top:8px;justify-content:center;background:var(--wa);color:#fff;box-shadow:0 14px 34px -14px rgba(37,211,102,.6)}
+.book-submit:hover{transform:translateY(-3px);background:#1fb457}
+.book-note{text-align:center;font-size:13px;color:var(--ink-soft);margin-top:14px}
+
+/* ===== Footer ===== */
+footer{background:#211a13;color:rgba(255,255,255,.82);padding:66px 0 30px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:44px}
+.foot-brand .ar{font-size:26px;font-weight:800;color:#fff}
+.foot-brand .lt{font-family:'Cormorant Garamond',serif;font-style:italic;color:#ecd6ac;letter-spacing:.3em;font-size:13px;margin:6px 0 16px}
+.foot-brand p{font-size:15px;max-width:340px;color:rgba(255,255,255,.6)}
+footer h4{color:#fff;font-size:16px;margin-bottom:16px}
+.foot-col a,.foot-col p{display:block;font-size:15px;color:rgba(255,255,255,.6);margin-bottom:11px;transition:color .25s}
+.foot-col a:hover{color:#ecd6ac}
+.foot-social{display:flex;gap:12px;margin-top:6px}
+.foot-social a{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.08);display:flex;align-items:center;justify-content:center;transition:.25s}
+.foot-social a:hover{background:var(--gold);transform:translateY(-3px)}
+.foot-social svg{width:20px;height:20px;fill:#fff}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.1);padding-top:24px;text-align:center;font-size:13px;color:rgba(255,255,255,.45)}
+
+/* ===== WhatsApp float ===== */
+.wa-float{
+  position:fixed;bottom:22px;left:22px;right:auto;z-index:800;
+  width:60px;height:60px;border-radius:50%;background:var(--wa);
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 30px -8px rgba(37,211,102,.7);
+  animation:wapulse 2.4s ease-out infinite;transition:transform .25s;
+}
+.wa-float:hover{transform:scale(1.08)}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+@keyframes wapulse{0%{box-shadow:0 12px 30px -8px rgba(37,211,102,.7),0 0 0 0 rgba(37,211,102,.5)}70%{box-shadow:0 12px 30px -8px rgba(37,211,102,.7),0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 12px 30px -8px rgba(37,211,102,.7),0 0 0 0 rgba(37,211,102,0)}}
+
+/* ===== Lightbox ===== */
+.lb{position:fixed;inset:0;z-index:990;background:rgba(20,15,10,.92);display:none;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.lb.show{display:flex}
+.lb img{max-width:92vw;max-height:88vh;border-radius:10px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.lb-close{position:absolute;top:20px;inset-inline-end:24px;color:#fff;font-size:34px;cursor:pointer;line-height:1;opacity:.8}
+.lb-close:hover{opacity:1}
+
+/* ===== Responsive ===== */
+@media(max-width:960px){
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .why-grid{grid-template-columns:repeat(2,1fr)}
+  .masonry{columns:2}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .book-card{grid-template-columns:1fr}
+  .book-visual{min-height:200px}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .burger{display:flex}
+  .hero-stat{display:block}
+}
+@media(max-width:560px){
+  .svc-grid{grid-template-columns:1fr}
+  .why-grid{grid-template-columns:1fr 1fr}
+  .masonry{columns:1}
+  .foot-grid{grid-template-columns:1fr;gap:32px}
+  .row2{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.1s!important}
+  .hero-bg img{animation:none}
+}
+</style>
+</head>
+<body>
+
+<div id="preloader"><div class="pl-mark">Afrah Al-Nujum</div><div class="pl-ring"></div></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#top" class="brand">
+    <span class="ar">أفراح النجوم</span>
+    <span class="lt">AFRAH AL-NUJUM</span>
+  </a>
+  <nav class="nav-links">
+    <a href="#services">خدماتنا</a>
+    <a href="#gallery">أعمالنا</a>
+    <a href="#why">لمساتنا</a>
+    <a href="#book">احجزي</a>
+  </nav>
+  <a href="#book" class="nav-cta">احجزي مناسبتك</a>
+  <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="scrim" id="scrim"></div>
+<nav class="menu" id="menu">
+  <a href="#services">خدماتنا</a>
+  <a href="#gallery">أعمالنا</a>
+  <a href="#why">لمساتنا</a>
+  <a href="#book">احجزي مناسبتك</a>
+  <span class="m-lt">Afrah Al-Nujum</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-bg"><img src="assets/img/p29.jpg" alt="تنسيق كوشة عرس فاخرة في قاعة أفراح النجوم"></div>
+  <div class="hero-inner">
+    <span class="eyebrow">تنسيق حفلات وأعراس</span>
+    <h1>نحوّل مناسبتكِ إلى <span class="accent">لحظة لا تُنسى</span></h1>
+    <p>كوش ومنصات، تنسيق قاعات، إضاءة وورد وضيافة — لمسة راقية تليق بأجمل أيامكِ.</p>
+    <div class="hero-cta">
+      <a href="#book" class="btn btn-gold">احجزي مناسبتك</a>
+      <a href="#gallery" class="btn btn-ghost">شاهدي أعمالنا</a>
+    </div>
+  </div>
+  <div class="hero-stat"><b>+٨٠ ألف</b><span>متابع على إنستقرام</span></div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Our Services</span>
+      <h2>خدماتنا</h2>
+      <p>من فكرة المناسبة حتى أدقّ تفاصيلها — نتولّى التنسيق كاملًا بذوقٍ رفيع.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal">
+        <img src="assets/img/p13.jpg" alt="كوش ومنصات فاخرة">
+        <div class="svc-body"><span class="svc-num">٠١</span><h3>كوش ومنصات</h3><p>تصميم كوش عصرية ومنصات أنيقة تتناسب مع طابع مناسبتكِ.</p></div>
+      </div>
+      <div class="svc reveal">
+        <img src="assets/img/p03.jpg" alt="تنسيق قاعات الأفراح">
+        <div class="svc-body"><span class="svc-num">٠٢</span><h3>تنسيق قاعات</h3><p>ترتيب الجلسات والممرات والقاعة بالكامل بأناقة متكاملة.</p></div>
+      </div>
+      <div class="svc reveal">
+        <img src="assets/img/p10.jpg" alt="إضاءة وتجهيزات المسرح">
+        <div class="svc-body"><span class="svc-num">٠٣</span><h3>إضاءة ومسرح</h3><p>إضاءة احترافية وتجهيزات مسرحية تمنح المناسبة بُعدًا ساحرًا.</p></div>
+      </div>
+      <div class="svc reveal">
+        <img src="assets/img/p04.jpg" alt="تنسيق ورد وضيافة">
+        <div class="svc-body"><span class="svc-num">٠٤</span><h3>ورد وضيافة</h3><p>تنسيقات وردية راقية وضيافة تكمّل جمال اللحظة.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Our Work</span>
+      <h2>معرض أعمالنا</h2>
+      <p>لمحة من مناسبات نسّقناها — كل تفصيلة مصمّمة بعناية.</p>
+    </div>
+    <div class="masonry" id="masonry">
+      <div class="g-item reveal"><img src="assets/img/p02.jpg" alt="كوشة عرس في قاعة كبرى" loading="lazy"></div>
+      <div class="g-item reveal"><img src="assets/img/p13.jpg" alt="كوشة بيج عصرية بإضاءة" loading="lazy"></div>
+      <div class="g-item reveal"><img src="assets/img/p27.jpg" alt="منصة عرس بأقواس وإضاءة" loading="lazy"></div>
+      <div class="g-item reveal"><img src="assets/img/p18.jpg" alt="خلفية مسرح بأقواس ذهبية وورد" loading="lazy"></div>
+      <div class="g-item reveal"><img src="assets/img/p15.jpg" alt="كوشة بيضاء بأقواس وورد بنفسجي" loading="lazy"></div>
+      <div class="g-item reveal"><img src="assets/img/p11.jpg" alt="تنسيق حفل تخرج بألوان وردية" loading="lazy"></div>
+      <div class="g-item reveal"><img src="assets/img/p20.jpg" alt="قاعة بجلسات فاخرة وإضاءة مسرح" loading="lazy"></div>
+      <div class="g-item reveal"><img src="assets/img/p24.jpg" alt="منصة أنيقة بخلفية دائرية وورد" loading="lazy"></div>
+      <div class="g-item reveal"><img src="assets/img/p08.jpg" alt="جلسات فخمة بستائر رمادية" loading="lazy"></div>
+      <div class="g-item reveal"><img src="assets/img/p06.jpg" alt="منصة عرس بإضاءة دافئة وورد" loading="lazy"></div>
+      <div class="g-item reveal"><img src="assets/img/p29.jpg" alt="قاعة كبرى بثريا كريستال" loading="lazy"></div>
+      <div class="g-item reveal"><img src="assets/img/p07.jpg" alt="تنسيق جلسات بيضاء أنيقة" loading="lazy"></div>
+      <div class="g-item reveal"><img src="assets/img/p09.jpg" alt="جلسات خارجية بإضاءة وورد" loading="lazy"></div>
+      <div class="g-item reveal"><img src="assets/img/p14.jpg" alt="جلسات كريمية بوسائد سوداء" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-tag">Why Afrah Al-Nujum</span>
+      <h2>لمساتنا التي تصنع الفرق</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <div class="why-ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div>
+        <h3>ذوقٌ رفيع</h3><p>تصاميم راقية مواكبة لأحدث اتجاهات التنسيق.</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-ico"><svg viewBox="0 0 24 24"><path d="M4 21v-5m0 0a4 4 0 018 0m-8 0h8m4 5v-7m0 0a3 3 0 015 0m-5 0h5M9 8a3 3 0 106 0 3 3 0 00-6 0z"/></svg></div>
+        <h3>فريق متكامل</h3><p>نتولّى كل شيء من التصميم للتركيب حتى نهاية الحفل.</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-ico"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 00-4 12.7V17a2 2 0 002 2h4a2 2 0 002-2v-2.3A7 7 0 0012 2zM9 21h6"/></svg></div>
+        <h3>حلولٌ لكل مناسبة</h3><p>زواج، خطوبة، تخرج، مولود أو حفل — نصمّم لكِ الأنسب.</p>
+      </div>
+      <div class="why-item reveal">
+        <div class="why-ico"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3>تفاصيل مُتقنة</h3><p>عناية بأدقّ التفاصيل من الورد إلى الإضاءة والضيافة.</p>
+      </div>
+    </div>
+    <div class="why-follow reveal">
+      <b>+٨٠ ألف</b>
+      <span>متابع على إنستقرام يتابعون أعمالنا</span>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="book">
+  <div class="wrap">
+    <div class="book-card reveal">
+      <div class="book-visual">
+        <img src="assets/img/p26.jpg" alt="كوشة عرس فاخرة بأقواس وإضاءة">
+        <div class="bv-text">
+          <span class="latin">Book Your Event</span>
+          <h3>لحظتكِ تبدأ من هنا</h3>
+        </div>
+      </div>
+      <form class="book-form" id="bookForm">
+        <h3>احجزي مناسبتك</h3>
+        <p>عبّئي التفاصيل وسنكمل الحجز معكِ مباشرةً عبر واتساب.</p>
+        <div class="field">
+          <label for="name">الاسم</label>
+          <input type="text" id="name" placeholder="اكتبي اسمكِ" required>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="type">نوع المناسبة</label>
+            <select id="type">
+              <option value="زواج">زواج</option>
+              <option value="خطوبة">خطوبة</option>
+              <option value="تخرج">تخرج</option>
+              <option value="مولود">مولود</option>
+              <option value="حفل">حفل</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">التاريخ</label>
+            <input type="date" id="date">
+          </div>
+        </div>
+        <div class="field">
+          <label for="place">المكان</label>
+          <input type="text" id="place" placeholder="المدينة / القاعة">
+        </div>
+        <div class="field">
+          <label for="notes">ملاحظات</label>
+          <textarea id="notes" placeholder="عدد الضيوف، الألوان المفضّلة، أي تفاصيل إضافية..."></textarea>
+        </div>
+        <button type="submit" class="btn book-submit">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-1.5-.7-2.5-1.3-3.5-3-.3-.5.3-.5.8-1.5.1-.2 0-.3 0-.5s-.6-1.5-.9-2.1c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.9-.7 3.1.7 2 2.1 3.7 4 4.9 2.4 1.6 3.5 1.4 4.6 1.3.7-.1 1.7-.7 1.9-1.4.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3zM12 2a10 10 0 00-8.6 15L2 22l5.1-1.3A10 10 0 1012 2z"/></svg>
+          إرسال الحجز عبر واتساب
+        </button>
+        <p class="book-note">سيتم فتح واتساب برسالة جاهزة تحتوي تفاصيل حجزكِ.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="ar">أفراح النجوم</div>
+        <div class="lt">AFRAH AL-NUJUM</div>
+        <p>تنسيق حفلات وكوش وأعراس بلمسة راقية — نصمّم لكِ مناسبةً تليق بأجمل لحظاتكِ.</p>
+      </div>
+      <div class="foot-col">
+        <h4>روابط</h4>
+        <a href="#services">خدماتنا</a>
+        <a href="#gallery">أعمالنا</a>
+        <a href="#why">لمساتنا</a>
+        <a href="#book">احجزي مناسبتك</a>
+      </div>
+      <div class="foot-col">
+        <h4>تواصلي معنا</h4>
+        <a href="https://wa.me/966501252822">واتساب: 0501252822</a>
+        <a href="https://instagram.com/afrah_alnujum">إنستقرام @afrah_alnujum</a>
+        <p>+٨٠ ألف متابع</p>
+        <div class="foot-social">
+          <a href="https://wa.me/966501252822" aria-label="واتساب"><svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-1.5-.7-2.5-1.3-3.5-3-.3-.5.3-.5.8-1.5.1-.2 0-.3 0-.5s-.6-1.5-.9-2.1c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.9-.7 3.1.7 2 2.1 3.7 4 4.9 2.4 1.6 3.5 1.4 4.6 1.3.7-.1 1.7-.7 1.9-1.4.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3zM12 2a10 10 0 00-8.6 15L2 22l5.1-1.3A10 10 0 1012 2z"/></svg></a>
+          <a href="https://instagram.com/afrah_alnujum" aria-label="إنستقرام"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 3.2A6.6 6.6 0 1012 18.6 6.6 6.6 0 0012 5.4zm0 10.9A4.3 4.3 0 1112 7.7a4.3 4.3 0 010 8.6zm6.8-11.2a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">© <span id="yr"></span> أفراح النجوم — جميع الحقوق محفوظة.</div>
+  </div>
+</footer>
+
+<!-- WhatsApp float -->
+<a class="wa-float" href="https://wa.me/966501252822" aria-label="تواصلي عبر واتساب" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.7-.8-1.9-.9-.3-.1-.4-.1-.6.1-.2.3-.7.9-.8 1-.2.2-.3.2-.6.1-1.5-.7-2.5-1.3-3.5-3-.3-.5.3-.5.8-1.5.1-.2 0-.3 0-.5s-.6-1.5-.9-2.1c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.8.8-1 1.9-.7 3.1.7 2 2.1 3.7 4 4.9 2.4 1.6 3.5 1.4 4.6 1.3.7-.1 1.7-.7 1.9-1.4.2-.6.2-1.2.2-1.3-.1-.1-.3-.2-.5-.3zM12 2a10 10 0 00-8.6 15L2 22l5.1-1.3A10 10 0 1012 2z"/></svg>
+</a>
+
+<!-- Lightbox -->
+<div class="lb" id="lb"><span class="lb-close" id="lbClose">&times;</span><img id="lbImg" src="" alt=""></div>
+
+<script>
+(function(){
+  // Preloader
+  window.addEventListener('load',function(){
+    var pl=document.getElementById('preloader');
+    pl.style.opacity='0';
+    setTimeout(function(){pl.style.display='none';},650);
+  });
+  setTimeout(function(){var pl=document.getElementById('preloader');if(pl){pl.style.opacity='0';setTimeout(function(){pl.style.display='none';},650);}},3500);
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // Nav scroll state
+  var nav=document.getElementById('nav');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>40);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // Mobile menu
+  var burger=document.getElementById('burger'),menu=document.getElementById('menu'),scrim=document.getElementById('scrim');
+  function openMenu(){menu.classList.add('open');scrim.classList.add('show');burger.classList.add('on');}
+  function closeMenu(){menu.classList.remove('open');scrim.classList.remove('show');burger.classList.remove('on');}
+  burger.addEventListener('click',function(){menu.classList.contains('open')?closeMenu():openMenu();});
+  scrim.addEventListener('click',closeMenu);
+
+  // Reveal
+  var reveals=document.querySelectorAll('.reveal');
+  function reveal(el){el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){reveal(e.target);io.unobserve(e.target);}});
+    },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+    reveals.forEach(function(el){io.observe(el);});
+  } else {
+    reveals.forEach(reveal);
+  }
+  function safety(){
+    reveals.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top<window.innerHeight*0.95){reveal(el);}
+    });
+  }
+  window.addEventListener('scroll',safety,{passive:true});
+  window.addEventListener('load',safety);
+  setTimeout(safety,400);
+  window.addEventListener('load',function(){document.querySelectorAll('#book .reveal').forEach(reveal);});
+  setTimeout(function(){reveals.forEach(reveal);},4000);
+
+  // Anchor smooth + reveal target + offset
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(e){
+      var id=a.getAttribute('href');
+      if(id==='#'||id.length<2)return;
+      var t=document.querySelector(id);
+      if(!t)return;
+      e.preventDefault();
+      closeMenu();
+      t.querySelectorAll('.reveal').forEach(reveal);
+      if(t.classList.contains('reveal'))reveal(t);
+      var y=t.getBoundingClientRect().top+window.scrollY-68;
+      window.scrollTo({top:y,behavior:'smooth'});
+    });
+  });
+
+  // Lightbox
+  var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),lbClose=document.getElementById('lbClose');
+  document.querySelectorAll('#masonry .g-item img').forEach(function(img){
+    img.addEventListener('click',function(){lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.add('show');});
+  });
+  function closeLb(){lb.classList.remove('show');}
+  lb.addEventListener('click',closeLb);lbClose.addEventListener('click',closeLb);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')closeLb();});
+
+  // Booking form -> WhatsApp
+  document.getElementById('bookForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=(document.getElementById('name').value||'').trim();
+    var type=document.getElementById('type').value;
+    var date=document.getElementById('date').value;
+    var place=(document.getElementById('place').value||'').trim();
+    var notes=(document.getElementById('notes').value||'').trim();
+    var msg='مرحبًا أفراح النجوم، أرغب في حجز مناسبة ✨\n';
+    msg+='• الاسم: '+(name||'—')+'\n';
+    msg+='• نوع المناسبة: '+type+'\n';
+    if(date)msg+='• التاريخ: '+date+'\n';
+    if(place)msg+='• المكان: '+place+'\n';
+    if(notes)msg+='• ملاحظات: '+notes+'\n';
+    var url='https://wa.me/966501252822?text='+encodeURIComponent(msg);
+    window.open(url,'_blank');
+  });
+})();
+</script>
+</body>
+</html>
